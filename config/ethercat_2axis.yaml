@@ -1,0 +1,33 @@
+# 2-axis initial bring-up IgH EtherCAT master & slave configuration (P1 + J1 only).
+# Gripper, FT/UL sensors, and Digital IO are intentionally omitted so the bus reaches OP
+# with only the two connected Panasonic A6B drives.
+#
+# Before launching rcs_node on real hardware, verify slave order, VendorID, ProductCode,
+# and EEPROM alias via `ethercat slaves -v` and `ethercat cstruct`.
+# Once EEPROM aliases are programmed (`ethercat alias -p 0 101`, `ethercat alias -p 1 102`),
+# update alias to 101/102 and position to 0 for cabling-independent binding.
+
+master:
+  index: 0
+  cycle_time_s: 0.001
+  dc_sync_enable: true
+  dc_sync0_shift_ns: 250000
+  sm_watchdog_ms: 100
+
+slaves:
+  arm_joints:
+    # Panasonic A6B servo drives (VendorId 0x0000066F).
+    # Verify ProductCode matches `ethercat slaves -v`:
+    #   MCDLN35BE -> 0x60380007, MDDLN55BE -> 0x60380009, MBDLN25BE -> 0x60380006
+    - name: "P1"
+      model: "MCDLN35BE"
+      alias: 0
+      position: 0
+      vendor_id: 0x0000066F
+      product_code: 0x60380007
+    - name: "J1"
+      model: "MCDLN35BE"
+      alias: 0
+      position: 1
+      vendor_id: 0x0000066F
+      product_code: 0x60380007

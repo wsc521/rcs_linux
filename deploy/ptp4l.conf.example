@@ -1,0 +1,18 @@
+# Example LinuxPTP (ptp4l) configuration for cross-host timestamp alignment.
+# Usage on Linux IPC:
+#   sudo ptp4l -f /etc/linuxptp/ptp4l.conf -i eth0 -m
+#   sudo phc2sys -s eth0 -c CLOCK_REALTIME -O 0 -m
+
+[global]
+twoStepFlag             1
+slaveOnly               0
+priority1               128
+priority2               128
+domainNumber            0
+clockClass              248
+logAnnounceInterval     1
+logSyncInterval         0
+time_stamping           hardware
+tx_timestamp_timeout    10
+network_transport       UDPv4
+delay_mechanism         E2E

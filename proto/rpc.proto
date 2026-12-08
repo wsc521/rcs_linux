@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package rcs.v1;
+
+import "arm.proto";
+import "common.proto";
+import "peripherals.proto";
+
+// Channel 1 (DEALER <-> ROUTER) RPC request envelope.
+// Every request returns a single Ack message matched by request_id.
+message RpcRequest {
+  oneof payload {
+    LeaseRequest lease_request = 1;
+    Heartbeat heartbeat = 2;
+    ArmConfig arm_config = 3;
+    ArmCommand arm_command = 4;
+    TrajectoryChunk trajectory_chunk = 5;
+    GripperCommand gripper_command = 6;
+    GripperConfig gripper_config = 7;
+  }
+}

@@ -1,0 +1,127 @@
+syntax = "proto3";
+
+package rcs.v1;
+
+import "common.proto";
+
+enum ArmState {
+  ARM_STATE_UNSPECIFIED = 0;
+  ARM_STATE_DISABLED = 1;
+  ARM_STATE_ENABLE_WAIT = 2;
+  ARM_STATE_IDLE = 3;
+  ARM_STATE_MOVING = 4;
+  ARM_STATE_PAUSED = 5;
+  ARM_STATE_ERROR = 6;
+}
+
+enum MotionMode {
+  MOTION_MODE_UNSPECIFIED = 0;
+  MOTION_MODE_SEQUENTIAL = 1;
+  MOTION_MODE_OVERRIDE = 2;
+  MOTION_MODE_STREAMING = 3;
+  MOTION_MODE_BUFFER = 4;
+  MOTION_MODE_RING_BUFFER = 5;
+  MOTION_MODE_FIRMWARE_RUCKIG = 6;
+}
+
+enum TrajectoryType {
+  TRAJECTORY_TYPE_UNSPECIFIED = 0;
+  TRAJECTORY_TYPE_TRAPEZOIDAL = 1;
+  TRAJECTORY_TYPE_SCURVE = 2;
+}
+
+enum JointType {
+  JOINT_TYPE_UNSPECIFIED = 0;
+  JOINT_TYPE_PRISMATIC = 1;
+  JOINT_TYPE_REVOLUTE = 2;
+}
+
+message JointParam {
+  string name = 1;
+  JointType joint_type = 2;
+  double gear_ratio = 3;
+  double screw_lead_m = 4;
+  double zero_offset_pulses = 5;
+  // Prismatic joints use meters (m); revolute joints use radians (rad).
+  double limit_min_si = 6;
+  double limit_max_si = 7;
+  double max_vel_si_s = 8;
+  double max_acc_si_s2 = 9;
+  double max_dec_si_s2 = 10;
+  int32 direction = 11;
+  double max_output_effort_si = 12;
+  double encoder_ppr = 13;
+  double electronic_gear_ratio = 14;
+}
+
+message ArmConfig {
+  uint64 request_id = 1;
+  string session_id = 2;
+  uint32 num_joints = 3;
+  double cycle_time_s = 4;
+  repeated JointParam joints = 5;
+}
+
+enum ArmCommandAction {
+  ARM_COMMAND_ACTION_UNSPECIFIED = 0;
+  ARM_COMMAND_ACTION_ENABLE = 1;
+  ARM_COMMAND_ACTION_DISABLE = 2;
+  ARM_COMMAND_ACTION_RESET_FAULT = 3;
+  ARM_COMMAND_ACTION_PAUSE = 4;
+  ARM_COMMAND_ACTION_RESUME = 5;
+  ARM_COMMAND_ACTION_STOP = 6;
+  ARM_COMMAND_ACTION_MOVE = 7;
+}
+
+message ArmCommand {
+  uint64 request_id = 1;
+  string session_id = 2;
+  ArmCommandAction action = 3;
+  MotionMode motion_mode = 4;
+  TrajectoryType traj_type = 5;
+  // Index 0 (P1) in m; indices 1..6 (J1..J6) in rad.
+  repeated double target_pos_si = 6;
+  double vel_scale_ratio = 7;
+}
+
+message TrajectoryPoint {
+  repeated double joint_pos_si = 1;
+}
+
+message TrajectoryChunk {
+  uint64 request_id = 1;
+  string session_id = 2;
+  uint64 chunk_index = 3;
+  uint64 total_points = 4;
+  bool is_final = 5;
+  repeated TrajectoryPoint points = 6;
+  bool is_ring_buffer = 7;
+  bool clear_tail = 8;
+  uint32 clear_tail_keep_points = 9;
+  uint64 start_index = 10;
+}
+
+// Low-latency PUSH -> PULL unacknowledged streaming target.
+message ArmStreamTarget {
+  MsgHeader header = 1;
+  string session_id = 2;
+  repeated double target_pos_si = 3;
+  repeated double target_vel_si_s = 4;
+}
+
+// Topic: "state/arm"
+message ArmStateMsg {
+  MsgHeader header = 1;
+  ArmState state = 2;
+  MotionMode active_mode = 3;
+  ErrorCode error_code = 4;
+  bool enabled = 5;
+  bool busy = 6;
+  bool in_position = 7;
+  bool paused = 8;
+  bool stream_starving = 9;
+  uint32 ring_buffer_count = 10;
+  repeated double actual_pos_si = 11;
+  repeated double actual_vel_si_s = 12;
+  repeated double actual_effort_si = 13;
+}

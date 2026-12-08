@@ -1,0 +1,22 @@
+[Unit]
+Description=RCS Linux Real-Time Robot Control Lower Layer
+After=network-online.target ethercat.service ptp4l.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/rcs_node
+WorkingDirectory=/etc/rcs_linux
+Restart=on-failure
+RestartSec=2
+
+# Real-time scheduling and memory locking for PREEMPT_RT IPC
+CPUSchedulingPolicy=fifo
+CPUSchedulingPriority=80
+LimitMEMLOCK=infinity
+LimitRTPRIO=95
+# Isolate the 1 ms RT control thread on a dedicated core (adjust to match isolcpus=)
+CPUAffinity=2
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,84 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 22,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "macos-sim-debug",
+      "displayName": "macOS Simulation (Debug)",
+      "description": "Local macOS offline development and simulation without IgH EtherCAT",
+      "binaryDir": "${sourceDir}/build/macos-sim-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "RCS_ENABLE_IGH": "OFF",
+        "RCS_ENABLE_COMM": "OFF",
+        "RCS_BUILD_TESTS": "ON"
+      }
+    },
+    {
+      "name": "linux-sim-debug",
+      "displayName": "Linux Simulation + ZMQ/Protobuf (Debug)",
+      "description": "Linux build with --sim virtual drives and full ZeroMQ/Protobuf communication",
+      "binaryDir": "${sourceDir}/build/linux-sim-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "RCS_ENABLE_IGH": "OFF",
+        "RCS_ENABLE_COMM": "ON",
+        "RCS_BUILD_TESTS": "ON"
+      }
+    },
+    {
+      "name": "linux-rt-release",
+      "displayName": "Linux PREEMPT_RT + IgH EtherCAT + Ruckig (Release)",
+      "description": "Production real-time target build on Linux IPC",
+      "binaryDir": "${sourceDir}/build/linux-rt-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "RCS_ENABLE_IGH": "ON",
+        "RCS_ENABLE_COMM": "ON",
+        "RCS_ENABLE_RUCKIG": "ON",
+        "RCS_BUILD_TESTS": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "macos-sim-debug",
+      "configurePreset": "macos-sim-debug"
+    },
+    {
+      "name": "linux-sim-debug",
+      "configurePreset": "linux-sim-debug"
+    },
+    {
+      "name": "linux-rt-release",
+      "configurePreset": "linux-rt-release"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "macos-sim-debug",
+      "configurePreset": "macos-sim-debug",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "linux-sim-debug",
+      "configurePreset": "linux-sim-debug",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "linux-rt-release",
+      "configurePreset": "linux-rt-release",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}

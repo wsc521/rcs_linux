@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package rcs.v1;
+
+import "common.proto";
+
+// Topic: "state/ft"
+message FtSensorState {
+  MsgHeader header = 1;
+  // 6-axis wrench expressed in the sensor coordinate frame: [Fx, Fy, Fz (N), Mx, My, Mz (Nm)].
+  double fx_sensor_n = 2;
+  double fy_sensor_n = 3;
+  double fz_sensor_n = 4;
+  double mx_sensor_nm = 5;
+  double my_sensor_nm = 6;
+  double mz_sensor_nm = 7;
+}
+
+// Topic: "state/ul"
+message UlSensorState {
+  MsgHeader header = 1;
+  // 8 ultrasonic distance channels [d1..d8] in meters.
+  repeated double distances_m = 2;
+}

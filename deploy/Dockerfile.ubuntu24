@@ -1,0 +1,26 @@
+FROM ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    cmake \
+    ninja-build \
+    pkg-config \
+    clang-format \
+    clang-tidy \
+    libzmq3-dev \
+    protobuf-compiler \
+    libprotobuf-dev \
+    libyaml-cpp-dev \
+    libeigen3-dev \
+    git \
+    ca-certificates \
+  && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /workspace/rcs_linux
+COPY . .
+
+RUN cmake --preset linux-sim-debug \
+  && cmake --build --preset linux-sim-debug \
+  && ctest --preset linux-sim-debug

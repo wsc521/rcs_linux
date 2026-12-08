@@ -1,0 +1,39 @@
+# 2-axis initial bring-up arm configuration (P1 + J1) in internal SI units.
+# Aligned with tbm_robot_control/arm_laboratory/config/lab_params.json so standalone
+# startup and upper-layer dynamic ArmConfig injection share identical kinematics.
+
+arm:
+  num_joints: 2
+  cycle_time_s: 0.001
+  enable_timeout_ms: 2000
+  max_following_error_pulses: 10000000.0
+  encoder_ppr: 8388608.0 # 23-bit encoder; electronic_gear_ratio=10.0 yields 838860.8 effective ppr
+
+  joints:
+    - name: "P1"
+      type: "prismatic"
+      gear_ratio: 5.0
+      screw_lead_m: 0.01
+      zero_offset_pulses: 354372.0
+      limit_min_si: 0.0
+      limit_max_si: 2.0
+      motor_max_rpm: 3000.0
+      motor_max_acc_rpm_s: 6000.0
+      motor_max_dec_rpm_s: 6000.0
+      direction: -1
+      max_output_effort_si: 6000.0
+      electronic_gear_ratio: 10.0
+
+    - name: "J1"
+      type: "revolute"
+      gear_ratio: 3561.0
+      screw_lead_m: 0.0
+      zero_offset_pulses: -17952435.0
+      limit_min_si: -0.34906585 # -20 deg
+      limit_max_si: 0.34906585  # +20 deg
+      motor_max_rpm: 3000.0
+      motor_max_acc_rpm_s: 6000.0
+      motor_max_dec_rpm_s: 6000.0
+      direction: -1
+      max_output_effort_si: 6000.0
+      electronic_gear_ratio: 10.0

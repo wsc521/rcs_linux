@@ -1,0 +1,122 @@
+syntax = "proto3";
+
+package rcs.v1;
+
+import "common.proto";
+
+enum GripperStateEnum {
+  GRIPPER_STATE_UNSPECIFIED = 0;
+  GRIPPER_STATE_DISABLED = 1;
+  GRIPPER_STATE_ENABLING = 2;
+  GRIPPER_STATE_IDLE = 3;
+  GRIPPER_STATE_OPENING = 4;
+  GRIPPER_STATE_CLOSING = 5;
+  GRIPPER_STATE_ERROR = 6;
+}
+
+enum GripperActionEnum {
+  GRIPPER_ACTION_UNSPECIFIED = 0;
+  GRIPPER_ACTION_ENABLE = 1;
+  GRIPPER_ACTION_DISABLE = 2;
+  GRIPPER_ACTION_RESET_FAULT = 3;
+  GRIPPER_ACTION_OPEN = 4;
+  GRIPPER_ACTION_CLOSE = 5;
+  GRIPPER_ACTION_STOP = 6;
+}
+
+message GripperCommand {
+  uint64 request_id = 1;
+  string session_id = 2;
+  GripperActionEnum action = 3;
+  // Optional override torque in per-mil; 0 uses default from GripperConfig.
+  int32 target_torque_permil = 4;
+}
+
+message GripperConfig {
+  uint64 request_id = 1;
+  string session_id = 2;
+  int32 up_pulse_closed = 3;
+  int32 up_pulse_open = 4;
+  int32 down_pulse_closed = 5;
+  int32 down_pulse_open = 6;
+  int32 percent_min = 7;
+  int32 percent_max = 8;
+  int32 torque_open_permil = 9;
+  int32 torque_close_permil = 10;
+}
+
+// Topic: "state/gripper"
+message GripperState {
+  MsgHeader header = 1;
+  bool enabled = 2;
+  bool busy = 3;
+  ErrorCode error_code = 4;
+  double position_m = 5;
+  double force_n = 6;
+  GripperStateEnum state = 7;
+  bool fully_open = 8;
+  bool fully_closed = 9;
+  double open_degree_up_pct = 10;
+  double open_degree_down_pct = 11;
+  double actual_torque_up_permil = 12;
+  double actual_torque_down_permil = 13;
+}
+
+// Topic: "state/door"
+message AutoDoorState {
+  MsgHeader header = 1;
+  bool enabled = 2;
+  bool busy = 3;
+  ErrorCode error_code = 4;
+  double position_m = 5;
+  bool open_limit_active = 6;
+  bool close_limit_active = 7;
+}
+
+// Topic: "state/turntable"
+message TurntableState {
+  MsgHeader header = 1;
+  bool enabled = 2;
+  bool busy = 3;
+  ErrorCode error_code = 4;
+  double angle_rad = 5;
+  double velocity_rad_s = 6;
+}
+
+// Topic: "state/slideway"
+message SlidewayState {
+  MsgHeader header = 1;
+  bool enabled = 2;
+  bool busy = 3;
+  ErrorCode error_code = 4;
+  double position_m = 5;
+  double velocity_m_s = 6;
+}
+
+// Topic: "state/wrench"
+message WrenchToolState {
+  MsgHeader header = 1;
+  bool enabled = 2;
+  bool busy = 3;
+  ErrorCode error_code = 4;
+  double torque_nm = 5;
+  double angle_rad = 6;
+}
+
+// Topic: "state/cutter_magazine"
+message CutterMagazineState {
+  MsgHeader header = 1;
+  bool enabled = 2;
+  bool busy = 3;
+  ErrorCode error_code = 4;
+  int32 active_slot = 5;
+  double position_rad = 6;
+}
+
+// Topic: "state/io"
+message IoState {
+  MsgHeader header = 1;
+  uint64 digital_inputs_mask = 2;
+  uint64 digital_outputs_mask = 3;
+  ErrorCode error_code = 4;
+}

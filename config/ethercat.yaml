@@ -1,0 +1,94 @@
+# IgH EtherCAT master and slave binding configuration.
+# Vendor IDs and Product Codes are populated from TwinCAT RCS_LOW.tsproj.
+# Bind physical slaves by EEPROM alias (position=0) rather than hardcoded bus slot indices.
+
+master:
+  index: 0
+  cycle_time_s: 0.001
+  dc_sync_enable: true
+  dc_sync0_shift_ns: 250000
+  sm_watchdog_ms: 100
+
+slaves:
+  arm_joints:
+    # Panasonic A6B servo drives (VendorId 0x0000066F)
+    - name: "P1"
+      model: "MCDLN35BE"
+      alias: 101
+      position: 0
+      vendor_id: 0x0000066F
+      product_code: 0x60380007
+    - name: "J1"
+      model: "MDDLN55BE"
+      alias: 102
+      position: 0
+      vendor_id: 0x0000066F
+      product_code: 0x60380009
+    - name: "J2"
+      model: "MDDLN55BE"
+      alias: 103
+      position: 0
+      vendor_id: 0x0000066F
+      product_code: 0x60380009
+    - name: "J3"
+      model: "MDDLN55BE"
+      alias: 104
+      position: 0
+      vendor_id: 0x0000066F
+      product_code: 0x60380009
+    - name: "J4"
+      model: "MCDLN35BE"
+      alias: 105
+      position: 0
+      vendor_id: 0x0000066F
+      product_code: 0x60380007
+    - name: "J5"
+      model: "MBDLN25BE"
+      alias: 106
+      position: 0
+      vendor_id: 0x0000066F
+      product_code: 0x60380006
+    - name: "J6"
+      model: "MBDLN25BE"
+      alias: 107
+      position: 0
+      vendor_id: 0x0000066F
+      product_code: 0x60380006
+
+  gripper:
+    # ZeroErr dual-jaw drives in CST torque mode (VendorId 0x5A65726F)
+    - name: "ZHUA1"
+      model: "ZeroErr Driver"
+      alias: 111
+      position: 0
+      vendor_id: 0x5A65726F
+      product_code: 0x00029252
+    - name: "ZHUA2"
+      model: "ZeroErr Driver"
+      alias: 112
+      position: 0
+      vendor_id: 0x5A65726F
+      product_code: 0x00029252
+
+  sensors:
+    ft_sensor:
+      model: "KunWeiTech FT Sensors"
+      alias: 201
+      position: 0
+      vendor_id: 0x00000EA3
+      product_code: 0x000C7011
+    ul_sensor:
+      model: "EV0808A2-V3.1"
+      alias: 202
+      position: 0
+      vendor_id: 0x00000D37
+      product_code: 0x00080804
+
+  io:
+    digital_io:
+      # Supported models: EX1616DN (0x00000D37 / 0x0C710004) or GR10_1616ETNE (0x00100000 / 0x10F40912)
+      model: "EX1616DN"
+      alias: 203
+      position: 0
+      vendor_id: 0x00000D37
+      product_code: 0x0C710004
