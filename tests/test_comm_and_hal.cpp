@@ -10,15 +10,15 @@
 #include <type_traits>
 #include <vector>
 
-#include "comm/comm_types.hpp"
-#include "comm/gateway_core.hpp"
-#include "comm/rcs_server.hpp"
+#include "communication/comm_types.hpp"
+#include "communication/gateway_core.hpp"
+#include "communication/rcs_server.hpp"
 #include "core/rt_clock.hpp"
 #include "core/rt_thread.hpp"
 #include "core/types.hpp"
-#include "hal/ethercat_profiles.hpp"
-#include "hal/igh_master.hpp"
-#include "hal/sim_master.hpp"
+#include "hardware/ethercat_profiles.hpp"
+#include "hardware/igh_master.hpp"
+#include "hardware/sim_master.hpp"
 #include "modules/arm/arm_controller.hpp"
 #include "modules/gripper/gripper_controller.hpp"
 #include "modules/sensor/sensor_hub.hpp"

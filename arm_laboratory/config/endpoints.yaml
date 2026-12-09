@@ -1,0 +1,41 @@
+# Location-independent ZeroMQ endpoint routing.
+# Switch between co-located IPC (ipc://) and networked deployment (tcp://)
+# without modifying application code.
+
+transport_profile: ipc
+
+profiles:
+  ipc:
+    rpc_endpoint: "ipc:///tmp/rcs_rpc.sock"
+    pub_endpoint: "ipc:///tmp/rcs_pub.sock"
+    stream_endpoint: "ipc:///tmp/rcs_stream.sock"
+
+  tcp:
+    rpc_endpoint: "tcp://*:5555"
+    pub_endpoint: "tcp://*:5556"
+    stream_endpoint: "tcp://*:5557"
+
+socket_options:
+  pub_sndhwm: 64
+  stream_rcvhwm: 16
+  rpc_rcvtimeo_ms: 100
+  linger_ms: 0
+
+topics:
+  system: "state/sys"
+  arm: "state/arm"
+  ft_sensor: "state/ft"
+  ul_sensor: "state/ul"
+  gripper: "state/gripper"
+  door: "state/door"
+  turntable: "state/turntable"
+  slideway: "state/slideway"
+  wrench: "state/wrench"
+  cutter_magazine: "state/cutter_magazine"
+  io: "state/io"
+
+telemetry:
+  enabled: false
+  host: "127.0.0.1"
+  port: 9870
+  rate_hz: 100

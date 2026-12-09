@@ -1,0 +1,94 @@
+# Chengjian site IgH EtherCAT master & slave topology configuration.
+# Verify exact alias, position, vendor_id, and product_code via `ethercat slaves -v`
+# on the Chengjian IPC before first hardware bring-up.
+
+master:
+  index: 0
+  cycle_time_s: 0.001
+  dc_sync_enable: true
+  dc_sync0_shift_ns: 250000
+  sm_watchdog_ms: 100
+
+slaves:
+  arm_joints:
+    - name: "P1"
+      model: "MCDLN35BE"
+      alias: 101
+      position: 0
+      vendor_id: 0x0000066F
+      product_code: 0x60380007
+    - name: "J1"
+      model: "MDDLN55BE"
+      alias: 102
+      position: 0
+      vendor_id: 0x0000066F
+      product_code: 0x60380009
+    - name: "J2"
+      model: "MDDLN55BE"
+      alias: 103
+      position: 0
+      vendor_id: 0x0000066F
+      product_code: 0x60380009
+    - name: "J3"
+      model: "MDDLN55BE"
+      alias: 104
+      position: 0
+      vendor_id: 0x0000066F
+      product_code: 0x60380009
+    - name: "J4"
+      model: "MCDLN35BE"
+      alias: 105
+      position: 0
+      vendor_id: 0x0000066F
+      product_code: 0x60380007
+    - name: "J5"
+      model: "MCDLN35BE"
+      alias: 106
+      position: 0
+      vendor_id: 0x0000066F
+      product_code: 0x60380007
+    - name: "J6"
+      model: "MBDLN25BE"
+      alias: 107
+      position: 0
+      vendor_id: 0x0000066F
+      product_code: 0x60380006
+
+  gripper:
+    - name: "GRIPPER_UP"
+      model: "ZeroErr"
+      alias: 121
+      position: 0
+      vendor_id: 0x5A65726F
+      product_code: 0x00029252
+    - name: "GRIPPER_DOWN"
+      model: "ZeroErr"
+      alias: 122
+      position: 0
+      vendor_id: 0x5A65726F
+      product_code: 0x00029252
+
+  sensors:
+    ft_sensor:
+      name: "FT_SENSOR"
+      model: "KunWei"
+      alias: 201
+      position: 0
+      vendor_id: 0x00000789
+      product_code: 0x20190903
+    ul_sensor:
+      name: "UL_ADC"
+      model: "EV0808A2"
+      alias: 202
+      position: 0
+      vendor_id: 0x00000D37
+      product_code: 0x10100105
+
+  io:
+    digital_io:
+      name: "ARM_DIO"
+      model: "EX1616DN"
+      alias: 203
+      position: 0
+      vendor_id: 0x00000D37
+      product_code: 0x0C710004

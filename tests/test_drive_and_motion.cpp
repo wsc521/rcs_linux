@@ -10,9 +10,9 @@
 #include <vector>
 
 #include "core/types.hpp"
-#include "hal/drive_io.hpp"
-#include "hal/ds402.hpp"
-#include "hal/sim_master.hpp"
+#include "hardware/drive_io.hpp"
+#include "hardware/ds402.hpp"
+#include "hardware/sim_master.hpp"
 #include "modules/arm/arm_controller.hpp"
 #include "modules/arm/arm_drive.hpp"
 #include "modules/arm/arm_motion.hpp"

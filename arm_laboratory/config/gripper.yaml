@@ -1,0 +1,14 @@
+# Laboratory gripper hardware calibration parameters (ZeroErr dual-jaw CST control).
+# Aligned 1:1 with tbm_robot_control/arm_laboratory/config/lab_params.json.
+# Open/close torques must have opposite signs and stay within [-3000, 3000] permil.
+
+gripper:
+  up_pulse_closed: 5849745
+  up_pulse_open: 2064782
+  down_pulse_closed: 5732464
+  down_pulse_open: 2014414
+  percent_min: 5
+  percent_max: 90
+  torque_open_permil: -1000
+  torque_close_permil: 1000
+  enable_timeout_cycles: 2000

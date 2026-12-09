@@ -1,0 +1,108 @@
+# Chengjian 7-axis TBM arm parameters (SI units: m for prismatic P1, rad for revolute J1..J6).
+# Aligned with tbm_robot_control/arm_chengjian/config/chengjian_params.json.
+
+arm:
+  num_joints: 7
+  cycle_time_s: 0.001
+  enable_timeout_ms: 2000
+  max_following_error_pulses: 10000000.0
+  encoder_ppr: 8388608.0
+
+  joints:
+    - name: "P1"
+      type: "prismatic"
+      gear_ratio: 100.0
+      screw_lead_m: 0.3999649571552
+      zero_offset_pulses: -654472302.0
+      limit_min_si: 0.0
+      limit_max_si: 2.9
+      motor_max_rpm: 3000.0
+      motor_max_acc_rpm_s: 5000.0
+      motor_max_dec_rpm_s: 6000.0
+      direction: 1
+      max_output_effort_si: 6000.0
+      electronic_gear_ratio: 8.0
+
+    - name: "J1"
+      type: "revolute"
+      gear_ratio: 2848.8
+      screw_lead_m: 0.0
+      zero_offset_pulses: 485112.0
+      limit_min_si: -2.8797932658   # -165 deg
+      limit_max_si: 2.8797932658    # +165 deg
+      motor_max_rpm: 3000.0
+      motor_max_acc_rpm_s: 9000.0
+      motor_max_dec_rpm_s: 9000.0
+      direction: -1
+      max_output_effort_si: 6000.0
+      electronic_gear_ratio: 8.0
+
+    - name: "J2"
+      type: "revolute"
+      gear_ratio: 4275.0
+      screw_lead_m: 0.0
+      zero_offset_pulses: 240319.0
+      limit_min_si: -0.3490658504   # -20 deg
+      limit_max_si: 0.3490658504    # +20 deg
+      motor_max_rpm: 3000.0
+      motor_max_acc_rpm_s: 6000.0
+      motor_max_dec_rpm_s: 6000.0
+      direction: -1
+      max_output_effort_si: 6000.0
+      electronic_gear_ratio: 8.0
+
+    - name: "J3"
+      type: "revolute"
+      gear_ratio: 2565.0
+      screw_lead_m: 0.0
+      zero_offset_pulses: 244198.0
+      limit_min_si: -1.1344640138   # -65 deg
+      limit_max_si: 1.1344640138    # +65 deg
+      motor_max_rpm: 3000.0
+      motor_max_acc_rpm_s: 6000.0
+      motor_max_dec_rpm_s: 6000.0
+      direction: 1
+      max_output_effort_si: 6000.0
+      electronic_gear_ratio: 8.0
+
+    - name: "J4"
+      type: "revolute"
+      gear_ratio: 1826.0
+      screw_lead_m: 0.0
+      zero_offset_pulses: 881092.0
+      limit_min_si: -2.8797932658   # -165 deg
+      limit_max_si: 2.8797932658    # +165 deg
+      motor_max_rpm: 3000.0
+      motor_max_acc_rpm_s: 6000.0
+      motor_max_dec_rpm_s: 6000.0
+      direction: -1
+      max_output_effort_si: 6000.0
+      electronic_gear_ratio: 8.0
+
+    - name: "J5"
+      type: "revolute"
+      gear_ratio: 2146.6666667
+      screw_lead_m: 0.0
+      zero_offset_pulses: 15710.0
+      limit_min_si: -1.1344640138   # -65 deg
+      limit_max_si: 1.1344640138    # +65 deg
+      motor_max_rpm: 3000.0
+      motor_max_acc_rpm_s: 6000.0
+      motor_max_dec_rpm_s: 6000.0
+      direction: 1
+      max_output_effort_si: 6000.0
+      electronic_gear_ratio: 8.0
+
+    - name: "J6"
+      type: "revolute"
+      gear_ratio: 548.55
+      screw_lead_m: 0.0
+      zero_offset_pulses: -1107045.0
+      limit_min_si: -2.8797932658   # -165 deg
+      limit_max_si: 2.8797932658    # +165 deg
+      motor_max_rpm: 3000.0
+      motor_max_acc_rpm_s: 6000.0
+      motor_max_dec_rpm_s: 6000.0
+      direction: -1
+      max_output_effort_si: 6000.0
+      electronic_gear_ratio: 8.0

@@ -6,7 +6,7 @@
 #include <vector>
 
 #include "core/types.hpp"
-#include "hal/sim_master.hpp"
+#include "hardware/sim_master.hpp"
 #include "modules/arm/arm_controller.hpp"
 #include "modules/arm/arm_indicator.hpp"
 #include "modules/arm/joint_config.hpp"

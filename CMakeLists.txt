@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(rcs_linux VERSION 0.2.0 LANGUAGES CXX)
+project(rcs_linux VERSION 0.4.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -9,6 +9,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 option(RCS_ENABLE_IGH "Enable Linux IgH EtherCAT master backend" OFF)
 option(RCS_ENABLE_COMM "Enable ZeroMQ + Protobuf communication gateway" OFF)
 option(RCS_ENABLE_RUCKIG "Enable Ruckig library for FirmwareRuckig mode (fallback C2 tracker when OFF)" OFF)
+option(RCS_BUILD_EXAMPLES "Build site-specific lower-layer C++ API examples" ON)
 option(RCS_BUILD_TESTS "Build offline unit tests" ON)
 
 find_package(Threads REQUIRED)
@@ -24,19 +25,28 @@ else()
   set(RCS_YAML_TARGET yaml-cpp)
 endif()
 
+# 100% reusable, site-agnostic lower-layer library (zero site YAML or hardcoded cell parameters).
 add_library(rcs_core STATIC
-  src/app/config_loader.cpp
-  src/comm/rcs_server.cpp
-  src/comm/telemetry_udp.cpp
-  src/hal/igh_master.cpp
-  src/modules/arm/arm_drive.cpp
-  src/modules/arm/arm_motion.cpp
-  src/modules/arm/arm_controller.cpp
-  src/modules/gripper/gripper_drive.cpp
-  src/modules/gripper/gripper_controller.cpp
+  core/config/watchdog_config.cpp
+  hardware/igh_master.cpp
+  hardware/config/ethercat_config.cpp
+  communication/rcs_server.cpp
+  communication/telemetry_udp.cpp
+  communication/config/comm_config.cpp
+  modules/arm/arm_drive.cpp
+  modules/arm/arm_motion.cpp
+  modules/arm/arm_controller.cpp
+  modules/arm/arm_api.cpp
+  modules/arm/config/arm_config.cpp
+  modules/gripper/gripper_drive.cpp
+  modules/gripper/gripper_controller.cpp
+  modules/gripper/gripper_api.cpp
+  modules/gripper/config/gripper_config.cpp
+  modules/runtime/site_config.cpp
+  modules/runtime/robot_runtime.cpp
 )
 target_include_directories(rcs_core PUBLIC
-  ${CMAKE_CURRENT_SOURCE_DIR}/src
+  ${CMAKE_CURRENT_SOURCE_DIR}
 )
 target_link_libraries(rcs_core PUBLIC
   Threads::Threads
@@ -50,6 +60,7 @@ target_compile_options(rcs_core PRIVATE
 )
 target_compile_definitions(rcs_core PUBLIC
   $<$<CONFIG:Debug>:EIGEN_RUNTIME_NO_MALLOC>
+  RCS_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}"
 )
 
 if(RCS_ENABLE_RUCKIG)
@@ -125,11 +136,44 @@ if(RCS_ENABLE_COMM)
   target_compile_definitions(rcs_core PUBLIC RCS_ENABLE_COMM=1)
 endif()
 
-add_executable(rcs_node
-  src/app/main.cpp
-)
-target_link_libraries(rcs_node PRIVATE rcs_core)
-target_compile_options(rcs_node PRIVATE -Wall -Wextra -Wpedantic -Wshadow)
+# Shared rcs_server/main.cpp bound to each site package (one-click runnable in CLion;
+# editing <site>/config/*.yaml never triggers C++ recompilation).
+add_executable(lab_rcs_server rcs_server/main.cpp)
+target_link_libraries(lab_rcs_server PRIVATE rcs_core)
+target_compile_options(lab_rcs_server PRIVATE -Wall -Wextra -Wpedantic -Wshadow)
+target_compile_definitions(lab_rcs_server PRIVATE RCS_DEFAULT_SITE_DIR="arm_laboratory")
+
+add_executable(chengjian_rcs_server rcs_server/main.cpp)
+target_link_libraries(chengjian_rcs_server PRIVATE rcs_core)
+target_compile_options(chengjian_rcs_server PRIVATE -Wall -Wextra -Wpedantic -Wshadow)
+target_compile_definitions(chengjian_rcs_server PRIVATE RCS_DEFAULT_SITE_DIR="arm_chengjian")
+
+# Site-specific standalone C++ API examples (one-click runnable in CLion).
+if(RCS_BUILD_EXAMPLES)
+  set(LAB_EXAMPLES
+    01_read_state
+    02_ptp_motion
+    03_override_ruckig
+    04_streaming_rt
+    05_offline_trajectory
+    06_ring_buffer
+  )
+  foreach(EX_NAME IN LISTS LAB_EXAMPLES)
+    add_executable(lab_${EX_NAME} arm_laboratory/examples/${EX_NAME}.cpp)
+    target_link_libraries(lab_${EX_NAME} PRIVATE rcs_core)
+    target_compile_options(lab_${EX_NAME} PRIVATE -Wall -Wextra -Wpedantic -Wshadow)
+  endforeach()
+
+  set(CHENGJIAN_EXAMPLES
+    01_read_state
+    02_ptp_motion
+  )
+  foreach(EX_NAME IN LISTS CHENGJIAN_EXAMPLES)
+    add_executable(chengjian_${EX_NAME} arm_chengjian/examples/${EX_NAME}.cpp)
+    target_link_libraries(chengjian_${EX_NAME} PRIVATE rcs_core)
+    target_compile_options(chengjian_${EX_NAME} PRIVATE -Wall -Wextra -Wpedantic -Wshadow)
+  endforeach()
+endif()
 
 if(RCS_BUILD_TESTS)
   enable_testing()
@@ -142,6 +186,7 @@ if(RCS_BUILD_TESTS)
     test_gripper_sim
     test_comm_and_hal
     test_config_and_telemetry
+    test_arm_api_and_runtime
   )
 
   foreach(TEST_NAME IN LISTS RCS_TEST_TARGETS)
@@ -150,7 +195,6 @@ if(RCS_BUILD_TESTS)
     target_compile_options(${TEST_NAME} PRIVATE -Wall -Wextra -Wpedantic -Wshadow)
     target_compile_definitions(${TEST_NAME} PRIVATE
       EIGEN_RUNTIME_NO_MALLOC
-      RCS_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}"
     )
     add_test(NAME ${TEST_NAME} COMMAND ${TEST_NAME})
   endforeach()

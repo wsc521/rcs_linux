@@ -1,0 +1,13 @@
+# Chengjian gripper hardware calibration parameters.
+# Aligned with tbm_robot_control/arm_chengjian/config/chengjian_params.json.
+
+gripper:
+  up_pulse_closed: -464457
+  up_pulse_open: 1698651
+  down_pulse_closed: -67852
+  down_pulse_open: 2306334
+  percent_min: 5
+  percent_max: 90
+  torque_open_permil: 1000
+  torque_close_permil: -1000
+  enable_timeout_cycles: 2000

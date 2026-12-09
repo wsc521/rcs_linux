@@ -1,0 +1,7 @@
+# Sensor calibration defaults (KunWei 6-axis FT + EV0808A2 8-channel UL ADC).
+sensor:
+  ft:
+    scale_si_per_raw: 0.001
+  ul:
+    adc_max_counts: 32767.0
+    distance_scale_m: 1.0

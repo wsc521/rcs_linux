@@ -4,7 +4,7 @@
 #include <iostream>
 
 #include "core/types.hpp"
-#include "hal/sim_master.hpp"
+#include "hardware/sim_master.hpp"
 #include "modules/gripper/gripper_controller.hpp"
 
 namespace {

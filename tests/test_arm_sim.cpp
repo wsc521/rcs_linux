@@ -6,11 +6,11 @@
 #include <numbers>
 #include <type_traits>
 
-#include "comm/comm_types.hpp"
+#include "communication/comm_types.hpp"
 #include "core/types.hpp"
-#include "hal/ds402.hpp"
-#include "hal/igh_master.hpp"
-#include "hal/sim_master.hpp"
+#include "hardware/ds402.hpp"
+#include "hardware/igh_master.hpp"
+#include "hardware/sim_master.hpp"
 #include "modules/arm/arm_controller.hpp"
 #include "modules/arm/joint_config.hpp"
 #include "modules/cutter_magazine/cutter_magazine_module.hpp"

@@ -1,0 +1,43 @@
+# Chengjian site run options.
+# Edit `active_mode` below to switch between real hardware and simulation
+# across ALL arm_chengjian programs (chengjian_rcs_server and chengjian_01..02) — ZERO C++ recompilation!
+#
+# Available modes: hw_7axis, sim_7axis
+site:
+  name: arm_chengjian
+  active_mode: hw_7axis
+
+modes:
+  hw_7axis:
+    description: "Chengjian 7-axis TBM robot over IgH EtherCAT"
+    sim_mode: false
+    use_tcp: true
+    rt_prio: 80
+    cpu_affinity: -1
+    max_cycles: 0
+    configs:
+      arm: "config/arm.yaml"
+      gripper: "config/gripper.yaml"
+      ethercat: "config/ethercat.yaml"
+      endpoints: "config/endpoints.yaml"
+      watchdog: "config/watchdog.yaml"
+
+  sim_7axis:
+    description: "Chengjian 7-axis virtual SimMaster simulation"
+    sim_mode: true
+    use_tcp: true
+    rt_prio: 0
+    cpu_affinity: -1
+    max_cycles: 0
+    configs:
+      arm: "config/arm.yaml"
+      gripper: "config/gripper.yaml"
+      ethercat: "config/ethercat.yaml"
+      endpoints: "config/endpoints.yaml"
+      watchdog: "config/watchdog.yaml"
+
+telemetry_udp:
+  enabled: false
+  host: "127.0.0.1"
+  port: 9870
+  rate_hz: 100

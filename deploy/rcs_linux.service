@@ -1,11 +1,11 @@
 [Unit]
-Description=RCS Linux Real-Time Robot Control Lower Layer
+Description=RCS Linux Real-Time Robot Control Lower Layer Server
 After=network-online.target ethercat.service ptp4l.service
 Wants=network-online.target
 
 [Service]
 Type=simple
-ExecStart=/usr/local/bin/rcs_node
+ExecStart=/usr/local/bin/lab_rcs_server
 WorkingDirectory=/etc/rcs_linux
 Restart=on-failure
 RestartSec=2

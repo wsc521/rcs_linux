@@ -1,0 +1,71 @@
+# Laboratory site run options.
+# Edit `active_mode` below to switch between 2-axis / 7-axis and real hardware / simulation
+# across ALL arm_laboratory programs (lab_rcs_server and lab_01..06) — ZERO C++ recompilation!
+#
+# Available modes: hw_2axis, sim_2axis, hw_7axis, sim_7axis
+site:
+  name: arm_laboratory
+  active_mode: hw_2axis
+
+modes:
+  hw_2axis:
+    description: "2-axis real Panasonic A6B EtherCAT bench (P1 + J1)"
+    sim_mode: false
+    use_tcp: true
+    rt_prio: 80
+    cpu_affinity: -1
+    max_cycles: 0
+    configs:
+      arm: "config/arm_2axis.yaml"
+      gripper: "config/gripper.yaml"
+      ethercat: "config/ethercat_2axis.yaml"
+      endpoints: "config/endpoints.yaml"
+      watchdog: "config/watchdog.yaml"
+
+  sim_2axis:
+    description: "2-axis virtual SimMaster simulation"
+    sim_mode: true
+    use_tcp: true
+    rt_prio: 0
+    cpu_affinity: -1
+    max_cycles: 0
+    configs:
+      arm: "config/arm_2axis.yaml"
+      gripper: "config/gripper.yaml"
+      ethercat: "config/ethercat_2axis.yaml"
+      endpoints: "config/endpoints.yaml"
+      watchdog: "config/watchdog.yaml"
+
+  hw_7axis:
+    description: "Full 7-axis laboratory EtherCAT cell"
+    sim_mode: false
+    use_tcp: true
+    rt_prio: 80
+    cpu_affinity: -1
+    max_cycles: 0
+    configs:
+      arm: "config/arm.yaml"
+      gripper: "config/gripper.yaml"
+      ethercat: "config/ethercat.yaml"
+      endpoints: "config/endpoints.yaml"
+      watchdog: "config/watchdog.yaml"
+
+  sim_7axis:
+    description: "Full 7-axis virtual SimMaster simulation"
+    sim_mode: true
+    use_tcp: true
+    rt_prio: 0
+    cpu_affinity: -1
+    max_cycles: 0
+    configs:
+      arm: "config/arm.yaml"
+      gripper: "config/gripper.yaml"
+      ethercat: "config/ethercat.yaml"
+      endpoints: "config/endpoints.yaml"
+      watchdog: "config/watchdog.yaml"
+
+telemetry_udp:
+  enabled: false
+  host: "127.0.0.1"
+  port: 9870
+  rate_hz: 100

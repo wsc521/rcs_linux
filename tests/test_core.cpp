@@ -6,7 +6,7 @@
 #include <thread>
 #include <vector>
 
-#include "comm/rcs_server.hpp"
+#include "communication/rcs_server.hpp"
 #include "core/safety_guard.hpp"
 #include "core/seqlock.hpp"
 #include "core/spsc_queue.hpp"

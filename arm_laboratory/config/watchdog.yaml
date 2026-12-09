@@ -1,0 +1,10 @@
+# Graded watchdog configuration (all durations in milliseconds).
+# Tier 1: Tight timeout for closed-loop streaming / admittance / override.
+# Tier 2: General RPC heartbeat timeout triggers controlled stop.
+# Tier 3: Hardware EtherCAT SyncManager watchdog (configured in ethercat.yaml).
+
+watchdog:
+  stream_timeout_ms: 20
+  override_timeout_ms: 50
+  heartbeat_timeout_ms: 500
+  lease_ttl_ms: 2000
